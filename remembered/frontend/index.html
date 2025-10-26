@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remembered - Capture People You Meet</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Remembered</h1>
+            <p class="tagline">Capture people you meet in seconds</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="remember-input"
+                    class="remember-input"
+                    placeholder="Remember Jennifer, bus driver, at Yakima Memorial, send thank you"
+                    autocomplete="off"
+                    aria-label="Remember a person"
+                />
+                <button id="mic-button" class="mic-button" aria-label="Voice input" title="Voice input (m)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                <button id="save-button" class="save-button" aria-label="Save">Save</button>
+            </div>
+            <div id="validation-message" class="validation-message" role="alert"></div>
+            <div id="toast" class="toast" role="status"></div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="search-section">
+            <div class="search-wrapper">
+                <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search people... (Press / to focus)"
+                    autocomplete="off"
+                    aria-label="Search memories"
+                />
+            </div>
+            <div class="filters">
+                <select id="filter-anchor-type" class="filter-select" aria-label="Filter by anchor type">
+                    <option value="">All Types</option>
+                    <option value="place">Place</option>
+                    <option value="organization">Organization</option>
+                    <option value="relation">Relation</option>
+                    <option value="group">Group</option>
+                    <option value="interest">Interest</option>
+                </select>
+                <button id="filter-recent" class="filter-button" aria-label="Show recent (last 7 days)">
+                    Recent (7d)
+                </button>
+                <button id="clear-filters" class="filter-button secondary" aria-label="Clear filters">
+                    Clear
+                </button>
+            </div>
+        </section>
+
+        <!-- Data Management -->
+        <section class="data-management">
+            <button id="export-button" class="data-button" aria-label="Export data">Export JSON</button>
+            <button id="import-button" class="data-button" aria-label="Import data">Import JSON</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;" aria-hidden="true">
+        </section>
+
+        <!-- Results List -->
+        <section class="results-section">
+            <div id="results-count" class="results-count"></div>
+            <div id="results-list" class="results-list" role="list">
+                <!-- Memory cards will be inserted here -->
+            </div>
+            <div id="empty-state" class="empty-state">
+                <p>No memories yet. Start by remembering someone!</p>
+                <p class="hint">Try: "Remember Jennifer, bus driver, at Yakima Memorial, send thank you"</p>
+            </div>
+        </section>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Edit Memory</h2>
+                    <button class="modal-close" aria-label="Close">&times;</button>
+                </div>
+                <form id="edit-form" class="modal-form">
+                    <input type="hidden" id="edit-id">
+
+                    <div class="form-group">
+                        <label for="edit-name">Name *</label>
+                        <input type="text" id="edit-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-role">Role</label>
+                        <input type="text" id="edit-role">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-anchor-type">Anchor Type</label>
+                        <select id="edit-anchor-type">
+                            <option value="">None</option>
+                            <option value="place">Place</option>
+                            <option value="organization">Organization</option>
+                            <option value="relation">Relation</option>
+                            <option value="group">Group</option>
+                            <option value="interest">Interest</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-anchor-value">Anchor Value</label>
+                        <input type="text" id="edit-anchor-value">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edit-note">Note</label>
+                        <textarea id="edit-note" rows="3"></textarea>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="button secondary modal-cancel">Cancel</button>
+                        <button type="submit" class="button primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/parser.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
